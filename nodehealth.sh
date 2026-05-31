@@ -17,8 +17,10 @@ set -o pipefail
 SSH_KEY="/home/ec2-user/shell-scripts/id_rsa"
 REMOTE_USER="root"
 REMOTE_HOST="192.168.0.28"
-OUTPUT_FILE="/home/ec2_user/jenkins_server_health.log"
+OUTPUT_FILE="/home/ec2-user/jenkins_server_health.log"
 DATE=$(date '+%Y-%m-%d %H:%M:%S')
+
+echo "===== Health Check Report : $DATE ====="
 
 
 ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no "$REMOTE_USER@$REMOTE_HOST" 'bash -s' << 'EOF' | tee -a "$OUTPUT_FILE"
@@ -45,5 +47,6 @@ ps -aux
 
 echo ""
 echo "-----Remote server health check is done, File saved to $OUTPUT_FILE-----"
+EOF
 
 #Send these commands to the remote server via SSH, execute them there, and bring the output back to my terminal and save it to a file.
